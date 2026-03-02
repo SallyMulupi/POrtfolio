@@ -1,1 +1,1 @@
-This is a Portfolio i created with HTML that has details abou me
+This is a portfolio I created with HTML that has details about me
