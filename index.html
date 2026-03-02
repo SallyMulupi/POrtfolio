@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sally Mulubi — TechLit Portfolio</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Poppins", system-ui, sans-serif;
+        text-rendering: optimizeLegibility;
+        --accent: #8c63ff;
+        --accent-dark: #5f2ad7;
+        --bg: #0f0f19;
+        --panel: #16162a;
+        --border: rgba(255, 255, 255, 0.08);
+        scroll-behavior: smooth;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #1b1f3a 0%, #090b16 45%);
+        color: #f5f5ff;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(18px);
+        background: rgba(15, 15, 25, 0.8);
+        border-bottom: 1px solid var(--border);
+        z-index: 10;
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
+      }
+
+      nav a {
+        color: #d4d4ff;
+        text-decoration: none;
+        font-size: 0.95rem;
+        margin-left: 1.25rem;
+        transition: color 0.2s;
+      }
+
+      nav a:hover {
+        color: var(--accent);
+      }
+
+      .hero {
+        padding: 3rem 1rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .hero-card {
+        background: var(--panel);
+        border-radius: 20px;
+        padding: 2rem;
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 35px rgba(15, 15, 25, 0.9);
+      }
+
+      .hero-card h1 {
+        margin: 0;
+        font-size: clamp(2rem, 3vw, 2.8rem);
+      }
+
+      .hero-card p {
+        line-height: 1.6;
+      }
+
+      .contact-line {
+        margin-top: 1.25rem;
+        display: grid;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+      }
+
+      .blob {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(circle at top, rgba(140, 99, 255, 0.2) 0%, transparent 45%);
+        animation: float 8s ease-in-out infinite alternate;
+        filter: blur(28px);
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(-2px) scale(1);
+        }
+        to {
+          transform: translateY(10px) scale(1.05);
+        }
+      }
+
+      section {
+        padding: 2rem 1rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .divider {
+        width: 70px;
+        height: 4px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+        margin-bottom: 1rem;
+      }
+
+      .grid-two {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .panel {
+        background: var(--panel);
+        border-radius: 20px;
+        padding: 1.75rem;
+        border: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(140deg, rgba(140, 99, 255, 0.15), transparent 50%);
+        pointer-events: none;
+      }
+
+      .panel > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .tag {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: #b3b3d1;
+      }
+
+      .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .skill-badge {
+        border-radius: 12px;
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        font-size: 0.9rem;
+      }
+
+      .timeline {
+        position: relative;
+        padding-left: 1.5rem;
+        border-left: 1px solid var(--border);
+        margin-bottom: 2rem;
+      }
+
+      .timeline-item {
+        margin-bottom: 1.5rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, color 0.2s ease;
+      }
+
+      .timeline-item:hover {
+        transform: translateX(6px);
+      }
+
+      .timeline-item.active .timeline-title {
+        color: var(--accent);
+      }
+
+      .timeline-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent);
+        position: absolute;
+        left: -7px;
+        top: 4px;
+      }
+
+      .timeline-title {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .timeline-subtitle {
+        font-size: 0.9rem;
+        color: #a6a6c7;
+      }
+
+      .detail-panel {
+        min-height: 160px;
+        padding: 1.5rem;
+      }
+
+      .cta {
+        margin-top: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(120deg, var(--accent), var(--accent-dark));
+        color: #fff;
+        padding: 0.85rem 1.4rem;
+        border-radius: 999px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.25rem;
+      }
+
+      .project-card {
+        background: rgba(255, 255, 255, 0.02);
+        padding: 1.5rem;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .project-card h3 {
+        margin-top: 0;
+        margin-bottom: 0.35rem;
+      }
+
+      .project-card p {
+        color: #d0d0ea;
+        margin-bottom: 0.7rem;
+        line-height: 1.4;
+      }
+
+      .project-card span {
+        font-size: 0.85rem;
+        color: #a5a5c4;
+      }
+
+      .education-list {
+        display: grid;
+        gap: 1rem;
+      }
+
+      footer {
+        padding: 2rem 1rem 3rem;
+        text-align: center;
+        color: #9aa0c1;
+      }
+
+      @media (max-width: 600px) {
+        nav {
+          flex-direction: column;
+        }
+
+        nav a {
+          margin-left: 0;
+        }
+
+        .hero-card {
+          border-radius: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="tag">Sally Mulubi</div>
+        <div>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="about">
+        <div class="hero-card">
+          <h1>Hi, I'm Sally.</h1>
+          <p>
+            I pursued a Bachelor of Business Information Technology (BBIT) at KCA University.
+            I am a multidisciplinary technologist blending frontend craft, systems support, and human-centered analysis. I
+            design usable experiences, keep infrastructure reliable, and close the loop between users and developers.
+            I am currently deepening my software delivery discipline at TechLit Africa while building solutions that
+            educate and empower.
+          </p>
+          <div class="contact-line">
+            <div>📞 +254 743 834 569</div>
+            <div>✉️ mulupisally@gmail.com</div>
+             🔗 LinkedIn: <a href="https://www.linkedin.com/in/smulupi/" target="_blank" style="color:#38bdf8;">linkedin.com/in/smulupi</a><br><br>
+           💻 GitHub: <a href="https://github.com/SallyMulupi" target="_blank" style="color:#38bdf8;">github.com/SallyMulupi</a>
+          </div>
+        </div>
+        <div class="hero-card" style="position: relative; overflow: hidden;">
+          <div class="blob"></div>
+          <p>
+            I bring 2+ years of practical experience across React-driven UI work, QA, business analysis, and ICT user
+            support. I guide deployments with confidence, document decisions, and partner with clients, meeting them at
+            the intersection of empathy and engineering.
+          </p>
+          <button class="cta" onclick="scrollToSection('contact')">
+            Send a note →
+          </button>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="divider"></div>
+        <h2>Technical Fluency</h2>
+        <div class="tag">Frontend · Backend · Systems</div>
+        <div class="grid-two">
+          <div class="panel">
+            <h3>Front-end Development</h3>
+            <p>
+              Building snappy React.js interfaces with attention to accessibility, responsive layouts, and modular
+              JavaScript. I balance UI polish with performance and use tooling like GitHub to keep stories shipshape.
+            </p>
+            <div class="skills-list">
+              <span class="skill-badge">React.js</span>
+              <span class="skill-badge">JavaScript</span>
+              <span class="skill-badge">HTML</span>
+              <span class="skill-badge">CSS</span>
+              <span class="skill-badge">UI Prototyping</span>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Tools & Systems</h3>
+            <p>
+              Comfortable with Node.js tooling, PostgreSQL/SQL databases, and Git/GitHub workflows. I pair my dev
+              craft with hands-on ICT support background—networking, troubleshooting, and keeping infrastructure up.
+            </p>
+            <div class="skills-list">
+              <span class="skill-badge">Node.js</span>
+              <span class="skill-badge">SQL / PostgreSQL</span>
+              <span class="skill-badge">Git</span>
+              <span class="skill-badge">Networking</span>
+              <span class="skill-badge">System Support</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="divider"></div>
+        <h2>Experience & Impact Timeline</h2>
+        <div class="grid-two" style="margin-top: 1rem;">
+          <div>
+            <div class="timeline" id="timeline">
+              <div class="timeline-item active" data-id="1">
+                <div class="timeline-dot"></div>
+                <div class="timeline-title">ICT Officer – Ministry of Labour and Social Protection</div>
+                <p class="timeline-subtitle">Jul 2025 – Nov 2025 · Nairobi</p>
+              </div>
+              <div class="timeline-item" data-id="2">
+                <div class="timeline-dot"></div>
+                <div class="timeline-title">Software Developer Intern – Deveint Ltd</div>
+                <p class="timeline-subtitle">May 2023 – Jun 2024 · Nairobi</p>
+              </div>
+              <div class="timeline-item" data-id="3">
+                <div class="timeline-dot"></div>
+                <div class="timeline-title">Projects & Leadership</div>
+                <p class="timeline-subtitle">Ongoing & Community Impact</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel detail-panel" id="detail-panel">
+            <p id="detail-text">
+              Provided front-line user support, keeping LAN/WAN infrastructure stable, whilst documenting fixes and
+              collaborating with teams to ensure prompt, secure connectivity for institutional users.
+            </p>
+            <ul>
+              <li>Hardware, software, and connectivity issue ownership with fast response times.</li>
+              <li>Proactively monitored network health dashboards and aligned escalations.</li>
+              <li>Documented troubleshooting playbooks for repeatable support handovers.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="divider"></div>
+        <h2>Signature Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3>Katiba Demystified</h3>
+            <span>Public legal education</span>
+            <p>
+              Helped build an accessible web platform translating complex Kenyan constitutional concepts into bite-sized
+              narratives. Designed interactive modules that allowed citizens to explore rights and court decisions.
+            </p>
+          </article>
+          <article class="project-card">
+            <h3>Sokoflow QA + BA</h3>
+            <span>Full-cycle delivery</span>
+            <p>
+              Balanced quality assurance testing with business analysis duties—validating feature behavior, logging well-
+              described defects, and documenting client requirements into actionable tickets.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="divider"></div>
+        <h2>Leadership & Learning</h2>
+        <div class="grid-two">
+          <div class="panel">
+            <h3>Community Leadership</h3>
+            <p>
+              Advocate at Google Developer Student Club (GDSC) – KCA University. Curated tech events, amplified student
+              participation, and mentored peers through hands-on sessions that blend theory with working prototypes.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Education Journey</h3>
+            <div class="education-list">
+              <div>
+                <strong>Bachelor of Business Information Technology (BBIT)</strong>
+                <p>KCA University · Sept 2021 – Dec 2025</p>
+              </div>
+              <div>
+                <strong>Certificate in Software Development</strong>
+                <p>Moringa School · May 2022 – Dec 2022</p>
+              </div>
+              <div>
+                <strong>Apprentice Cloud Bootcamp</strong>
+                <p>Oct 2022 – Nov 2022 · Focused on JavaScript + Cloud Concepts</p>
+              </div>
+              <div>
+                <strong>KamiLimu Mentorship Program</strong>
+                <p>March 2024 – Nov 2024 · 8-month selective mentorship for tech career growth</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="divider"></div>
+        <h2>Ready to collaborate?</h2>
+        <p>
+          I have concluded my BBIT degree and looking to partner with TechLit Africa on thoughtful engineering
+          work that uplifts communities. Slide into my inbox with new challenges, mentorship opportunities, or for quick
+          brain-dumps on systems design.
+        </p>
+        <button class="cta" onclick="alert('Email: mulupisally@gmail.com \\nPhone: +254 743 834 569');">
+          Reveal contact info
+        </button>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Sally Mulubi — Reacting, learning, and supporting the next generation of digital experiences.</p>
+    </footer>
+
+    <script>
+      const timelineData = {
+        1: {
+          detail:
+            "ICT Officer @ Ministry of Labour & Social Protection — Provided front-line support for hardware, software, and LAN/WAN issues while documenting fixes and collaborating with teams.",
+          bullets: [
+            "Owned hardware, software, and connectivity tickets with timely responses.",
+            "Monitored infrastructure health and coordinated secure escalations.",
+            "Documented repeatable troubleshooting guides for future teams."
+          ]
+        },
+        2: {
+          detail:
+            "Software Developer Intern @ Deveint Ltd — Balanced frontend work with QA testing and business analysis contributions for Sokoflow project.",
+          bullets: [
+            "Improved React.js interfaces by ensuring responsive layouts and interactions.",
+            "Tested system functionality, logged defects, and verified requirement coverage.",
+            "Maintained client conversations and documented business context for dev teams."
+          ]
+        },
+        3: {
+          detail:
+            "Projects & Leadership — Built Katiba Demystified and represented peers at GDSC while mentoring new developers.",
+          bullets: [
+            "Simplified constitutional law through interactive storytelling components.",
+            "Organized tech events, raising participation and retention at KCA University.",
+            "Built cross-disciplinary teamwork muscles by pairing with clients, QA, and analysts."
+          ]
+        }
+      };
+
+      const timelineItems = document.querySelectorAll(".timeline-item");
+      const detailText = document.getElementById("detail-text");
+
+      timelineItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          timelineItems.forEach((el) => el.classList.remove("active"));
+          item.classList.add("active");
+
+          const info = timelineData[item.dataset.id];
+          detailText.innerHTML = `
+            <p>${info.detail}</p>
+            <ul>${info.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+          `;
+        });
+      });
+
+      function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
